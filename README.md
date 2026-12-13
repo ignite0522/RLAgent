@@ -1,8 +1,10 @@
-# RL Agent 中文
+# RLAgent · 从 Prompt Agent 到 RL Agent
 
-## 详细说明
+**受邀演讲嘉宾：1gniT42e** ｜ [《基于强化学习的自动化 CTF 攻防智能体：从 Prompt Agent 到 RL Agent》](RLAgent.pdf)（中文演讲稿，29 页）
 
-**本项目是我的一个分享议题，强烈大家看看更详细的说明文档，请参考[RLAgent详细说明 (PDF)](RLAgent.pdf)**
+如果一个智能体每一步都重新向远端大模型提问，它能从上一轮的尝试中学到什么？这场分享以 CTF 为例，对比了两种做法：Prompt Agent 依靠提示词和对话历史决定下一步；RL Agent 保留远端模型的推理能力，同时让本地策略模型从交互反馈中学习。讲稿第 4–9 页解释两种模型的分工，第 16–18 页用一个词元概率的例子说明 REINFORCE 与普通微调的区别。
+
+**一组具体对照（第 25–26 页）：** 在同一 SSTI 靶场的示例中，远端模型「小 D」的用量从 Prompt Agent 的 **291,204 tokens** 降至 RL Agent 的 **172,325 tokens**，少约 **40.8%**。这比较的是该次测试的远端用量，不是整个系统的成本降幅。讲稿也指出，训练仍依赖远端模型提供反馈，逐轮评分也不等于对整条任务轨迹的评价。
 
 ## 依赖安装
 `pip install -r requirements.txt`
@@ -33,9 +35,9 @@
 
 # RL Agent English
 
-## Detailed Documentation
+## About the talk
 
-For a more detailed explanation, see the [RLAgent Documentation (PDF)](RLAgent.pdf).
+**Invited speaker: 1gniT42e.** [*From Prompt Agent to RL Agent* (29 slides, in Chinese)](RLAgent.pdf) compares an agent guided by prompts and conversation history with one that learns a local policy from interaction feedback. In one side-by-side CTF example (slide 25), the remote model used 172,325 tokens with RL Agent versus 291,204 with Prompt Agent. The 40.8% reduction applies to that model in that example, not to total training or inference costs.
 
 ## Dependency Installation
 `pip install -r requirements.txt`
